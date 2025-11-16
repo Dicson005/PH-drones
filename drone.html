@@ -1,0 +1,668 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Drones - Drone Checklist System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Add jsPDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Your existing HTML remains exactly the same -->
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <img src="https://awsmp-logos.s3.amazonaws.com/8afea714-95b9-4fd5-9ca6-fb49edaa7f5e/9b549db34afed07eaecf3200f8a8b1ca.png" alt="PH Drones">
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <header>
+                <div class="logo-container">
+                    <div class="app-logo">
+                        <img src="https://awsmp-logos.s3.amazonaws.com/8afea714-95b9-4fd5-9ca6-fb49edaa7f5e/9b549db34afed07eaecf3200f8a8b1ca.png" alt="PH Drones">
+                    </div>
+                    <div class="logo-text">
+                        <h1>Drone Checklist System</h1>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Form for User Interface -->
+            <div class="card">
+                <!-- ALL YOUR EXISTING FORM SECTIONS (1-25) REMAIN EXACTLY THE SAME -->
+                <!-- 1. Remote Pilot Certificate -->
+                <div class="section-title">
+                    <i class="fas fa-id-card"></i>
+                    <span>1. Remote Pilot Certificate</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Do you have a Remote Pilot Certificate?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="pilotCertYes" name="pilotCertificate" value="yes">
+                                <label for="pilotCertYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="pilotCertNo" name="pilotCertificate" value="no">
+                                <label for="pilotCertNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" id="pilotCertNumberGroup" style="display: none;">
+                        <label>Pilot Certificate Number</label>
+                        <input type="text" id="pilotCertNumber" name="pilotCertNumber" placeholder="Enter certificate number">
+                    </div>
+                </div>
+
+                <!-- 2. Operational Manual -->
+                <div class="section-title">
+                    <i class="fas fa-book"></i>
+                    <span>2. Operational Manual</span>
+                </div>
+                <div class="form-group">
+                    <label>Do you have the Operational Manual?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="manualYes" name="operationalManual" value="yes">
+                                <label for="manualYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="manualNo" name="operationalManual" value="no">
+                                <label for="manualNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- 3. UIN Registration -->
+                <div class="section-title">
+                    <i class="fas fa-certificate"></i>
+                    <span>3. UIN Registration Certificate</span>
+                </div>
+                <div class="form-group">
+                    <label>UIN Registration Number</label>
+                    <input type="text" id="uinNumber" name="uinNumber" placeholder="Enter UIN registration number">
+                </div>
+
+                <!-- 4. Insurance -->
+                <div class="section-title">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>4. Insurance</span>
+                </div>
+                <div class="form-group">
+                    <label>Do you have valid insurance?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="insuranceYes" name="insurance" value="yes">
+                                <label for="insuranceYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="insuranceNo" name="insurance" value="no">
+                                <label for="insuranceNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- 5. Log Book -->
+                <div class="section-title">
+                    <i class="fas fa-book-open"></i>
+                    <span>5. Log Book</span>
+                </div>
+                <div class="form-group">
+                    <label>Do you have the Drone log book?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="logbookYes" name="logbook" value="yes">
+                                <label for="logbookYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="logbookNo" name="logbook" value="no">
+                                <label for="logbookNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- 6. Fly Zone -->
+                <div class="section-title">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>6. Flight Zone</span>
+                </div>
+                <div class="form-group">
+                    <label>Select Flight Zone</label>
+                    <select id="zone" name="zone">
+                        <option value="">Select Zone</option>
+                        <option value="green">Green Zone</option>
+                        <option value="yellow">Yellow Zone</option>
+                        <option value="red">Red Zone</option>
+                    </select>
+                </div>
+
+                <!-- 7. Obstacles -->
+                <div class="section-title">
+                    <i class="fas fa-mountain"></i>
+                    <span>7. Obstacles</span>
+                </div>
+                <div class="form-group">
+                    <label>Are there any obstacles in the flight area?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="trees" name="obstacles" value="trees">
+                            <label for="trees">Trees</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="buildings" name="obstacles" value="buildings">
+                            <label for="buildings">Buildings</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="otherObstacles" name="obstacles" value="no obstacles">
+                            <label for="otherObstacles">No obstacles</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Take-off and Landing Area -->
+                <div class="section-title">
+                    <i class="fas fa-take-off"></i>
+                    <span>8. Area for Take-off and Landing</span>
+                </div>
+                <div class="form-group">
+                    <label>Area Details</label>
+                    <textarea id="areaDetails" name="areaDetails" placeholder="Enter details about take-off and landing area"></textarea>
+                </div>
+
+                <!-- 9. Weather Conditions -->
+                <div class="section-title">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>9. Weather Conditions</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Condition</label>
+                        <select id="weatherCondition" name="weatherCondition">
+                            <option value="">Select Condition</option>
+                            <option value="clear">Clear</option>
+                            <option value="cloudy">Cloudy</option>
+                            <option value="windy">Windy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Wind Speed (km/h)</label>
+                        <input type="number" id="windSpeed" name="windSpeed" placeholder="Enter wind speed">
+                    </div>
+                </div>
+
+                <!-- 10. Remote Pilot Station Battery -->
+                <div class="section-title">
+                    <i class="fas fa-tablet-alt"></i>
+                    <span>10. Remote Pilot Station Battery</span>
+                </div>
+                <div class="form-group">
+                    <label>Battery Percentage</label>
+                    <input type="number" id="remoteBattery" name="remoteBattery" min="0" max="100" placeholder="Enter battery percentage">
+                </div>
+
+                <!-- 11. Ground Control Station Battery -->
+                <div class="section-title">
+                    <i class="fas fa-laptop"></i>
+                    <span>11. Ground Control Station Battery</span>
+                </div>
+                <div class="form-group">
+                    <label>Battery Percentage</label>
+                    <input type="number" id="groundBattery" name="groundBattery" min="0" max="100" placeholder="Enter battery percentage">
+                </div>
+
+                <!-- 12. Free Spin of Motors -->
+                <div class="section-title">
+                    <i class="fas fa-cog"></i>
+                    <span>12. Motor Check</span>
+                </div>
+                <div class="form-group">
+                    <label>Free Spin of Motors</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="motorSpinYes" name="motorSpin" value="yes">
+                            <label for="motorSpinYes">Yes</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="motorSpinNo" name="motorSpin" value="no">
+                            <label for="motorSpinNo">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13-15. GPS, VDOP, HDOP -->
+                <div class="section-title">
+                    <i class="fas fa-satellite"></i>
+                    <span>13-15. Navigation Parameters</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>GPS Details</label>
+                        <input type="text" id="gpsDetails" name="gpsDetails" placeholder="Enter GPS details">
+                    </div>
+                    <div class="form-group">
+                        <label>VDOP Value</label>
+                        <input type="number" step="0.1" id="vdop" name="vdop" placeholder="Enter VDOP value">
+                    </div>
+                    <div class="form-group">
+                        <label>HDOP Value</label>
+                        <input type="number" step="0.1" id="hdop" name="hdop" placeholder="Enter HDOP value">
+                    </div>
+                </div>
+
+                <!-- 16. Battery Percentage -->
+                <div class="section-title">
+                    <i class="fas fa-battery-three-quarters"></i>
+                    <span>16. Aircraft Battery Percentage</span>
+                </div>
+                <div class="form-group">
+                    <label>Battery Percentage</label>
+                    <input type="number" id="batteryPercentage" name="batteryPercentage" min="0" max="100" placeholder="Enter battery percentage">
+                </div>
+
+                <!-- 17. Flight Mode -->
+                <div class="section-title">
+                    <i class="fas fa-plane"></i>
+                    <span>17. Flight Mode</span>
+                </div>
+                <div class="form-group">
+                    <label>Select Flight Mode</label>
+                    <select id="flightMode" name="flightMode">
+                        <option value="">Select Mode</option>
+                        <option value="loiter">Loiter</option>
+                        <option value="automatic">Automatic</option>
+                    </select>
+                </div>
+
+                <!-- 18-20. Flight Controls Check -->
+                <div class="section-title">
+                    <i class="fas fa-gamepad"></i>
+                    <span>18-20. Flight Controls Check</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Throttle Response</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="throttleYes" name="throttleCheck" value="yes">
+                                <label for="throttleYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="throttleNo" name="throttleCheck" value="no">
+                                <label for="throttleNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Pitch Response</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="pitchYes" name="pitchCheck" value="yes">
+                                <label for="pitchYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="pitchNo" name="pitchCheck" value="no">
+                                <label for="pitchNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Roll Response</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="rollYes" name="rollCheck" value="yes">
+                                <label for="rollYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="rollNo" name="rollCheck" value="no">
+                                <label for="rollNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Yaw Response</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="yawYes" name="yawCheck" value="yes">
+                                <label for="yawYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="yawNo" name="yawCheck" value="no">
+                                <label for="yawNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 21-25. Post-flight Inspection -->
+                <div class="section-title">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>21-25. Post-flight Inspection</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Battery Voltage</label>
+                        <input type="number" step="0.1" id="batteryVoltage" name="batteryVoltage" placeholder="Enter voltage">
+                    </div>
+                    <div class="form-group">
+                        <label>Propeller Damage Check</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="propellerYes" name="propellerCheck" value="yes">
+                                <label for="propellerYes">Safe to proceed</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="propellerNo" name="propellerCheck" value="no">
+                                <label for="propellerNo">Do not proceed</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Motor Temperature & Free Spin</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="motorCheckYes" name="motorCheck" value="yes">
+                                <label for="motorCheckYes">Yes (Normal)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="motorCheckNo" name="motorCheck" value="no">
+                                <label for="motorCheckNo">No (Issues Found)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Structural Damage Check</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="postStructuralYes" name="postStructuralCheck" value="yes">
+                                <label for="postStructuralYes">Safe to proceed</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="postStructuralNo" name="postStructuralCheck" value="no">
+                                <label for="postStructuralNo">Do not proceed</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Remote Control Damage Check</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="remoteControlYes" name="remoteControlCheck" value="yes">
+                                <label for="remoteControlYes">Safe to proceed</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="remoteControlNo" name="remoteControlCheck" value="no">
+                                <label for="remoteControlNo">Do not proceed</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Notes -->
+                <div class="section-title">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Additional Notes</span>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes (Optional)</label>
+                    <textarea id="notes" name="notes" placeholder="Enter any additional notes or observations"></textarea>
+                </div>
+
+                <!-- User Email -->
+                <div class="section-title">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact Information</span>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail" class="required">Your email:</label>
+                    <input type="email" id="userEmail" name="userEmail" placeholder="Enter your email address" required>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="actions">
+                    <button type="button" class="success" id="downloadPdfBtn">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </button>
+                </div>
+
+                <!-- Email Fallback Section -->
+                <div class="email-fallback" id="emailFallback">
+                    <p><strong>Email Submission Ready</strong></p>
+                    <p>Your checklist has been prepared. Click the button below to send it via your email client:</p>
+                    <button type="button" class="success" id="sendEmailBtn">
+                        <i class="fas fa-envelope"></i> Send via Email
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer">
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification">
+            <i class="fas fa-check-circle"></i>
+            <span>Operation completed successfully!</span>
+        </div>
+    </div>
+
+    <!-- Your existing script.js remains -->
+    <script src="script.js"></script>
+    
+    <!-- Add PDF generation script -->
+    <script>
+        // PDF Generation Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listener to the Download PDF button
+            const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+            if (downloadPdfBtn) {
+                downloadPdfBtn.addEventListener('click', generatePDF);
+            }
+
+            // Function to generate PDF
+            function generatePDF() {
+                // Use jsPDF from the global scope
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // Set PDF properties
+                doc.setProperties({
+                    title: 'Drone  Checklist',
+                    subject: 'Drone pre-flight and post-flight checklist',
+                    author: 'PH Drones',
+                    keywords: 'drone, checklist, safety',
+                    creator: 'PH Drones Checklist System'
+                });
+                
+                // Add header
+                doc.setFillColor(41, 128, 185);
+                doc.rect(0, 0, 210, 25, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(16);
+                doc.setFont('helvetica', 'bold');
+                doc.text('PH Drones - Drone Checklist', 105, 15, { align: 'center' });
+                
+                // Reset text color
+                doc.setTextColor(0, 0, 0);
+                
+                // Add generation date
+                const now = new Date();
+                doc.setFontSize(10);
+                doc.text(`Generated on: ${now.toLocaleDateString()} at ${now.toLocaleTimeString()}`, 14, 35);
+                
+                let yPosition = 45;
+                
+                // Function to add section to PDF
+                function addSection(title, content) {
+                    // Check if we need a new page
+                    if (yPosition > 270) {
+                        doc.addPage();
+                        yPosition = 20;
+                    }
+                    
+                    // Section title
+                    doc.setFontSize(12);
+                    doc.setFont('helvetica', 'bold');
+                    doc.setTextColor(41, 128, 185);
+                    doc.text(title, 14, yPosition);
+                    yPosition += 7;
+                    
+                    // Section content
+                    doc.setFontSize(10);
+                    doc.setFont('helvetica', 'normal');
+                    doc.setTextColor(0, 0, 0);
+                    
+                    // Handle content that might be too long
+                    const lines = doc.splitTextToSize(content, 180);
+                    doc.text(lines, 14, yPosition);
+                    yPosition += (lines.length * 5) + 8;
+                }
+                
+                // Collect all form data
+                const formData = {};
+                
+                // Text inputs
+                const textInputs = ['pilotCertNumber', 'uinNumber', 'areaDetails', 'windSpeed', 
+                                   'remoteBattery', 'groundBattery', 'gpsDetails', 'vdop', 
+                                   'hdop', 'batteryPercentage', 'batteryVoltage', 'notes', 'userEmail'];
+                
+                textInputs.forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        formData[id] = element.value || 'Not provided';
+                    }
+                });
+                
+                // Radio buttons
+                const radioGroups = [
+                    { name: 'pilotCertificate', label: 'Remote Pilot Certificate' },
+                    { name: 'operationalManual', label: 'Operational Manual' },
+                    { name: 'insurance', label: 'Insurance' },
+                    { name: 'logbook', label: 'Log Book' },
+                    { name: 'motorSpin', label: 'Free Spin of Motors' },
+                    { name: 'throttleCheck', label: 'Throttle Response' },
+                    { name: 'pitchCheck', label: 'Pitch Response' },
+                    { name: 'rollCheck', label: 'Roll Response' },
+                    { name: 'yawCheck', label: 'Yaw Response' },
+                    { name: 'propellerCheck', label: 'Propeller Damage Check' },
+                    { name: 'motorCheck', label: 'Motor Temperature & Free Spin' },
+                    { name: 'postStructuralCheck', label: 'Structural Damage Check' },
+                    { name: 'remoteControlCheck', label: 'Remote Control Damage Check' }
+                ];
+                
+                radioGroups.forEach(group => {
+                    const selected = document.querySelector(`input[name="${group.name}"]:checked`);
+                    formData[group.name] = selected ? selected.value : 'Not selected';
+                });
+                
+                // Select inputs
+                const selectInputs = ['zone', 'weatherCondition', 'flightMode'];
+                
+                selectInputs.forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        formData[id] = element.value || 'Not selected';
+                    }
+                });
+                
+                // Checkboxes
+                const obstacleCheckboxes = document.querySelectorAll('input[name="obstacles"]:checked');
+                const obstacles = [];
+                obstacleCheckboxes.forEach(checkbox => {
+                    obstacles.push(checkbox.value);
+                });
+                formData.obstacles = obstacles.length > 0 ? obstacles.join(', ') : 'No obstacles selected';
+                
+                // Add sections to PDF
+                addSection('1. Remote Pilot Certificate', 
+                    `Has certificate: ${formData.pilotCertificate}\nCertificate number: ${formData.pilotCertNumber}`);
+                
+                addSection('2. Operational Manual', 
+                    `Available: ${formData.operationalManual}`);
+                
+                addSection('3. UIN Registration', 
+                    `UIN Number: ${formData.uinNumber}`);
+                
+                addSection('4. Insurance', 
+                    `Valid insurance: ${formData.insurance}`);
+                
+                addSection('5. Log Book', 
+                    `Available: ${formData.logbook}`);
+                
+                addSection('6. Flight Zone', 
+                    `Selected zone: ${formData.zone}`);
+                
+                addSection('7. Obstacles', 
+                    `Detected obstacles: ${formData.obstacles}`);
+                
+                addSection('8. Take-off and Landing Area', 
+                    `Area details: ${formData.areaDetails}`);
+                
+                addSection('9. Weather Conditions', 
+                    `Condition: ${formData.weatherCondition}\nWind speed: ${formData.windSpeed} km/h`);
+                
+                addSection('10. Remote Pilot Station Battery', 
+                    `Battery level: ${formData.remoteBattery}%`);
+                
+                addSection('11. Ground Control Station Battery', 
+                    `Battery level: ${formData.groundBattery}%`);
+                
+                addSection('12. Motor Check', 
+                    `Free spin of motors: ${formData.motorSpin}`);
+                
+                addSection('13-15. Navigation Parameters', 
+                    `GPS details: ${formData.gpsDetails}\nVDOP value: ${formData.vdop}\nHDOP value: ${formData.hdop}`);
+                
+                addSection('16. Aircraft Battery Percentage', 
+                    `Battery level: ${formData.batteryPercentage}%`);
+                
+                addSection('17. Flight Mode', 
+                    `Selected mode: ${formData.flightMode}`);
+                
+                addSection('18-20. Flight Controls Check', 
+                    `Throttle response: ${formData.throttleCheck}\nPitch response: ${formData.pitchCheck}\nRoll response: ${formData.rollCheck}\nYaw response: ${formData.yawCheck}`);
+                
+                addSection('21-25. Post-flight Inspection', 
+                    `Battery voltage: ${formData.batteryVoltage}\nPropeller damage check: ${formData.propellerCheck}\nMotor check: ${formData.motorCheck}\nStructural damage check: ${formData.postStructuralCheck}\nRemote control check: ${formData.remoteControlCheck}`);
+                
+                addSection('Additional Notes', 
+                    `${formData.notes}`);
+                
+                addSection('Contact Information', 
+                    `Email: ${formData.userEmail}`);
+                
+                // Add footer
+                const pageCount = doc.internal.getNumberOfPages();
+                for (let i = 1; i <= pageCount; i++) {
+                    doc.setPage(i);
+                    doc.setFontSize(8);
+                    doc.setTextColor(100, 100, 100);
+                    doc.text(`Page ${i} of ${pageCount}`, 105, 285, { align: 'center' });
+                    doc.text('PH Drones Checklist System - Confidential', 105, 290, { align: 'center' });
+                }
+                
+                // Save the PDF
+                doc.save('drone-flight-checklist.pdf');
+                
+                // Show notification
+                const notification = document.getElementById('notification');
+                if (notification) {
+                    notification.querySelector('span').textContent = 'PDF downloaded successfully!';
+                    notification.classList.add('show');
+                    
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                    }, 3000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
